@@ -1,4 +1,3 @@
-alert("hello from js")
 const users=[{
     "name":"john doe",
     "image":"john.png",
