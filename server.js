@@ -39,6 +39,12 @@ function findIndex(id)
     return -1;
 }
 
+//  random user api
+app.get("/api/users/randomuser",function(req,res){
+  var randomIndex = Math.floor(Math.random() * users.length);
+  return res.status(200).json(users[randomIndex]);
+});
+
 app.get("/api/users/:id",function(req,res){
     // :id used to make the dynamic search 
   var id  = Number(req.params.id);
@@ -66,6 +72,10 @@ app.post("/api/users",function(req,res){
   })
 })
 
+
+
+
+
 app.patch("/api/users/:id",function(req,res){
     
   var id  = Number(req.params.id);
@@ -83,14 +93,33 @@ app.patch("/api/users/:id",function(req,res){
     users[index].gender = req.body.gender;
   }
   if(req.body.image)
-  {
-    users[index].image = req.body.image;
-  }
-  return res.status(200).json({
-    "message" : "User Updated Succesfully",
-    "updatedUser" : users[index]
+    {
+      users[index].image = req.body.image;
+    }
+    return res.status(200).json({
+      "message" : "User Updated Succesfully",
+      "updatedUser" : users[index]
+    });
   });
-});
+  
+
+
+
+app.delete("/api/users/:id",function(req,res){
+  var id  = Number(req.params.id);
+  var index  = findIndex(id);
+  if(index == -1)
+  {
+    return res.status(400).json({"message":"User not found"});
+  }
+  const deleteUser = users[index];
+  users.splice(index, 1);
+  return res.status(200).json({
+
+    "message" : "User Deleted Succesfully",
+    "deletedUser": deleteUser
+  });
+}); 
 
  app.listen(port, function(){
     console.log("server is running on : http://localhost:" + port);
