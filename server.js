@@ -45,9 +45,9 @@ app.get("/api/users/:id",function(req,res){
   var index  = findIndex(id);
   if(index == -1)
   {
-    res.status(400).json({"message":"User not founud"});
+    return res.status(400).json({"message":"User not founud"});
   }
-  res.status(200).json(users[index]);
+  return res.status(200).json(users[index]);
 });
 
 
@@ -65,6 +65,32 @@ app.post("/api/users",function(req,res){
     newUser
   })
 })
+
+app.patch("/api/users/:id",function(req,res){
+    
+  var id  = Number(req.params.id);
+  var index  = findIndex(id);
+  if(index == -1)
+  {
+    return res.status(400).json({"message":"User not founud"});
+  }
+  if(req.body.name)
+  {
+    users[index].name = req.body.name;
+  }
+  if(req.body.gender)
+  {
+    users[index].gender = req.body.gender;
+  }
+  if(req.body.image)
+  {
+    users[index].image = req.body.image;
+  }
+  return res.status(200).json({
+    "message" : "User Updated Succesfully",
+    "updatedUser" : users[index]
+  });
+});
 
  app.listen(port, function(){
     console.log("server is running on : http://localhost:" + port);
